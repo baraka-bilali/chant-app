@@ -40,9 +40,8 @@
         height: 100%;
         flex: 1;
         box-sizing: border-box;
-        /* iPhone (home-screen app): keep the header out of the status bar / notch and the tab bar above the home indicator */
+        /* iPhone (home-screen app): keep the header out of the status bar / notch. The bottom inset is already handled by the tab bar itself. */
         padding-top: env(safe-area-inset-top);
-        padding-bottom: env(safe-area-inset-bottom);
       }
       /* Colour of the status bar area (black-translucent status bar): brand blue, like the Android bar */
       body::before {
