@@ -26,10 +26,11 @@ function Navigator() {
   useEffect(() => {
     SystemUI.setBackgroundColorAsync(theme.background).catch(() => {});
     if (Platform.OS === 'web' && typeof document !== 'undefined') {
-      document.documentElement.style.backgroundColor = theme.background;
-      document.body.style.backgroundColor = theme.background;
+      // Only the safe-area strips (home indicator) show this colour: match the tab bar.
+      document.documentElement.style.backgroundColor = theme.surface;
+      document.body.style.backgroundColor = theme.surface;
     }
-  }, [theme.background]);
+  }, [theme.background, theme.surface]);
 
   if (!ready) return null;
 

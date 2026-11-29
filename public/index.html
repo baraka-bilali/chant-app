@@ -29,7 +29,7 @@
       @media (prefers-color-scheme: dark) {
         html,
         body {
-          background: #0b0c0f;
+          background: #12151b;
         }
       }
       body {
@@ -39,6 +39,22 @@
         display: flex;
         height: 100%;
         flex: 1;
+        box-sizing: border-box;
+        /* iPhone (home-screen app): keep the header out of the status bar / notch and the tab bar above the home indicator */
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+      /* Colour of the status bar area (black-translucent status bar): brand blue, like the Android bar */
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: env(safe-area-inset-top);
+        background: #1d4ed8;
+        z-index: 9999;
+        pointer-events: none;
       }
     </style>
   </head>
