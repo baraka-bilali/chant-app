@@ -1,4 +1,4 @@
-/* Recueil CMI — download site */
+/* Recueil CMI — site de téléchargement (v2.0.2) */
 (function () {
   'use strict';
 
@@ -8,7 +8,7 @@
     pwaUrl: 'https://chant-app.vercel.app',
     // APK file served by this site (see site/downloads/).
     apkPath: '/downloads/recueil-cmi.apk',
-    version: '2.0.1',
+    version: '2.0.2',
     apkSize: '25 Mo',
     whatsapp: '243980139630',
     email: 'techcmk11@gmail.com',
@@ -108,7 +108,6 @@
       $$('[data-how-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-how-panel') !== key; });
     });
   });
-  // Preselect the tab matching the visitor's device.
   (function () {
     var ua = navigator.userAgent;
     var key = /iPhone|iPad|iPod/.test(ua) ? 'ios' : /Android/.test(ua) ? 'android' : /Mobi/.test(ua) ? 'ios' : 'desktop';
@@ -116,20 +115,264 @@
     if (tab) tab.click();
   })();
 
+  /* ==========================================================================
+     Projection demo — same slide logic as the app (src/lib/slides.ts):
+     title, then each verse followed by the chorus; verse by verse without chorus.
+     ========================================================================== */
+  var SONGS = {
+    refrain: {
+      number: 1,
+      name: 'Seigneur donne-moi des ailes',
+      collection: 'Chants d’ensemble',
+      lyrics: [
+        '1. Seigneur, donnes-moi des ailes', 'Pour m’élever par la foi', 'Jusqu’aux rives éternelles,', 'Où je vivrai près de toi.',
+        'Refrain : C’est là-haut qu’est ma patrie', 'Là-haut, là-haut, je trouve mon Sauveur.', 'Ensemble aux sources de la vie', 'Abreuvons tous notre coeur.',
+        '2. Loin du monde et de ses charmes,', 'Du péché, de la douleur,', 'Loin des pleurs et des alarmes,', 'Je veux m’élever, Seigneur.',
+        '3. Fais-moi des ailes de flamme', 'Pour porter en ces bas lieux', 'Ton salut aux pauvres âmes', 'Qui périssent loin des cieux.',
+      ].join('\n'),
+      hint: 'Dans le recueil, le refrain n’est écrit qu’une fois. À la projection, il revient après chaque couplet.',
+    },
+    plain: {
+      number: 13,
+      name: 'Debout Sainte cohorte',
+      collection: 'Chants d’ensemble',
+      lyrics: [
+        '1. Debout, Sainte cohorte', 'Soldat du Roi des rois!', 'Tenez d’une main forte', 'L’étendard de la croix',
+        '2. La trompette résonne', 'Debout vaillants soldats !', 'L’immortelle couronne', 'Est le prix des combats.',
+        '3. Debout pour la bataille,', 'Partez n’hésitez plus.', 'Pour que nul ne défaille,', 'Regardez à Jésus.',
+      ].join('\n'),
+      hint: 'Ce chant n’a pas de refrain : on passe simplement de couplet en couplet.',
+    },
+  };
+
+  function parseLyrics(lyrics) {
+    var blocks = [];
+    lyrics.split('\n').forEach(function (line) {
+      var v = /^(\d{1,2})\.\s?(.*)$/.exec(line);
+      var c = /^Refrain : ?(.*)$/.exec(line);
+      if (v) blocks.push({ kind: 'verse', number: Number(v[1]), lines: [v[2]] });
+      else if (c) blocks.push({ kind: 'chorus', lines: [c[1]] });
+      else {
+        if (!blocks.length) blocks.push({ kind: 'text', lines: [] });
+        blocks[blocks.length - 1].lines.push(line);
+      }
+    });
+    return blocks.map(function (b) { return { kind: b.kind, number: b.number, text: b.lines.join('\n').trim() }; });
+  }
+
+  function buildSlides(lyrics) {
+    var blocks = parseLyrics(lyrics);
+    var first = blocks.filter(function (b) { return b.kind === 'chorus'; })[0];
+    var current = first ? first.text : null;
+    var slides = [{ kind: 'title' }];
+    blocks.forEach(function (b, i) {
+      if (b.kind === 'text') { if (b.text) slides.push({ kind: 'text', text: b.text }); return; }
+      if (b.kind === 'chorus') return;
+      slides.push({ kind: 'verse', number: b.number, text: b.text });
+      var next = blocks[i + 1];
+      if (next && next.kind === 'chorus') current = next.text;
+      if (current) slides.push({ kind: 'chorus', text: current });
+    });
+    return slides;
+  }
+
+  var ICON = {
+    prev: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+    next: '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
+    sun: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+    moon: '<svg viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>',
+    close: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  };
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+  }
+
+  /** Text size in container-width units so that the slide fits (same idea as the app). */
+  function fitSize(text) {
+    var lines = text.split('\n');
+    var longest = lines.reduce(function (m, l) { return Math.max(m, l.length); }, 1);
+    var byHeight = (36 / (lines.length * 1.28)) * 0.94;
+    var byWidth = 86 / (0.55 * longest);
+    return Math.max(2.4, Math.min(6.2, byHeight, byWidth));
+  }
+
+  function createDemo(deviceEl, opts) {
+    var screen = $('.screen', deviceEl);
+    var state = { song: 'refrain', index: 0, scale: 1, mode: 'dark' };
+    var slides = [];
+    var timer = null;
+    var onChange = opts.onChange || function () {};
+
+    screen.innerHTML =
+      '<span class="s-label" aria-hidden="true"></span>' +
+      '<div class="slide" aria-live="polite"></div>' +
+      '<button type="button" class="tap tap-prev" aria-label="Diapositive précédente"></button>' +
+      '<button type="button" class="tap tap-next" aria-label="Diapositive suivante"></button>' +
+      '<div class="pbar">' +
+      '<span class="p-info"></span>' +
+      '<div class="p-mid">' +
+      '<button type="button" data-a="prev" aria-label="Précédent">' + ICON.prev + '</button>' +
+      '<span class="p-count"></span>' +
+      '<button type="button" data-a="next" aria-label="Suivant">' + ICON.next + '</button>' +
+      '</div>' +
+      '<div class="p-right">' +
+      '<button type="button" data-a="smaller" aria-label="Réduire le texte">A−</button>' +
+      '<button type="button" data-a="bigger" aria-label="Agrandir le texte">A+</button>' +
+      '<button type="button" data-a="theme" aria-label="Changer le thème"></button>' +
+      '<button type="button" data-a="close" aria-label="Revenir au titre">' + ICON.close + '</button>' +
+      '</div></div>';
+
+    var labelEl = $('.s-label', screen);
+    var slideEl = $('.slide', screen);
+    var infoEl = $('.p-info', screen);
+    var countEl = $('.p-count', screen);
+    var themeBtn = $('[data-a="theme"]', screen);
+    var prevBtn = $('[data-a="prev"]', screen);
+    var nextBtn = $('[data-a="next"]', screen);
+
+    function render(animate) {
+      var song = SONGS[state.song];
+      var s = slides[state.index];
+      screen.setAttribute('data-mode', state.mode);
+      screen.style.setProperty('--scale', String(state.scale));
+      themeBtn.innerHTML = state.mode === 'dark' ? ICON.sun : ICON.moon;
+
+      slideEl.className = 'slide' + (s.kind === 'chorus' ? ' is-chorus' : '');
+      if (s.kind === 'title') {
+        slideEl.innerHTML =
+          '<div class="s-num">' + song.number + '</div>' +
+          '<div class="s-title" style="font-size:' + (Math.max(3.2, Math.min(5.6, 86 / (0.55 * song.name.length))) * state.scale).toFixed(2) + 'cqw">' + escapeHtml(song.name) + '</div>' +
+          '<div class="s-sub">' + escapeHtml(song.collection) + '</div>';
+        labelEl.textContent = '';
+        labelEl.className = 's-label';
+      } else {
+        slideEl.innerHTML = '<div class="s-text" style="--fs:' + fitSize(s.text).toFixed(2) + '">' + escapeHtml(s.text) + '</div>';
+        labelEl.textContent = s.kind === 'verse' ? String(s.number) : s.kind === 'chorus' ? 'Refrain' : '';
+        labelEl.className = 's-label' + (s.kind === 'chorus' ? ' is-chorus' : '');
+      }
+      if (animate && !reduceMotion) { void slideEl.offsetWidth; slideEl.classList.add('swap'); }
+
+      infoEl.textContent = song.number + ' · ' + song.name;
+      countEl.textContent = (state.index + 1) + ' / ' + slides.length;
+      prevBtn.disabled = state.index === 0;
+      nextBtn.disabled = state.index === slides.length - 1;
+      onChange(state, slides);
+    }
+
+    function setSong(key) {
+      state.song = key;
+      state.index = 0;
+      slides = buildSlides(SONGS[key].lyrics);
+      render(true);
+    }
+    function go(i, byUser) {
+      if (byUser) stop();
+      state.index = Math.max(0, Math.min(slides.length - 1, i));
+      render(true);
+    }
+    function step() {
+      // Autoplay: loop back to the title at the end.
+      state.index = state.index >= slides.length - 1 ? 0 : state.index + 1;
+      render(true);
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function play() {
+      if (reduceMotion || timer) return;
+      timer = setInterval(step, opts.interval || 3200);
+    }
+
+    screen.addEventListener('click', function (e) {
+      var t = e.target.closest('button');
+      if (!t) return;
+      if (t.classList.contains('tap-prev')) return go(state.index - 1, true);
+      if (t.classList.contains('tap-next')) return go(state.index + 1, true);
+      var a = t.getAttribute('data-a');
+      if (!a) return;
+      stop();
+      if (a === 'prev') go(state.index - 1, true);
+      else if (a === 'next') go(state.index + 1, true);
+      else if (a === 'close') go(0, true);
+      else if (a === 'smaller') { state.scale = Math.max(0.6, Math.round((state.scale - 0.1) * 10) / 10); render(false); }
+      else if (a === 'bigger') { state.scale = Math.min(1.5, Math.round((state.scale + 0.1) * 10) / 10); render(false); }
+      else if (a === 'theme') { state.mode = state.mode === 'dark' ? 'light' : 'dark'; render(false); }
+    });
+
+    setSong('refrain');
+    return { setSong: setSong, go: go, play: play, stop: stop, state: state, getSlides: function () { return slides; } };
+  }
+
+  /* Hero: small automatic demo */
+  var heroEl = $('[data-demo="hero"]');
+  var hero = heroEl ? createDemo(heroEl, { interval: 2800 }) : null;
+  if (hero) {
+    hero.go(1, false);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) hero.play(); else hero.stop(); });
+      }, { threshold: 0.3 }).observe(heroEl);
+    } else { hero.play(); }
+  }
+
+  /* Projection section: interactive demo with the order of slides */
+  var mainEl = $('[data-demo="main"]');
+  if (mainEl) {
+    var orderList = $('#order-list');
+    var orderHint = $('#order-hint');
+    var segButtons = $$('[data-song]');
+    var built = '';
+    var main = createDemo(mainEl, {
+      interval: 3400,
+      onChange: function (state, slides) {
+        var key = state.song + ':' + slides.length;
+        if (built !== key) {
+          built = key;
+          orderList.innerHTML = '';
+          slides.forEach(function (s, i) {
+            var li = document.createElement('li');
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = s.kind === 'title' ? 'Titre' : s.kind === 'verse' ? 'Couplet ' + s.number : 'Refrain';
+            if (s.kind === 'chorus') b.className = 'is-chorus';
+            b.addEventListener('click', function () { mainApi().go(i, true); });
+            li.appendChild(b);
+            orderList.appendChild(li);
+          });
+          orderHint.textContent = SONGS[state.song].hint;
+        }
+        $$('button', orderList).forEach(function (b, i) {
+          if (i === state.index) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+        });
+      },
+    });
+    var mainApi = function () { return main; };
+    segButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        segButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+        main.stop();
+        main.setSong(btn.getAttribute('data-song'));
+        main.play();
+      });
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) main.play(); else main.stop(); });
+      }, { threshold: 0.4 }).observe(mainEl);
+    }
+  }
+
   /* ---------- Feature explorer ---------- */
   var ICONS = {
     search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
     book: '<path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13C17 4 14 4.5 12 6z"/><path d="M12 6v13"/>',
     text: '<path d="M4 19l5-14 5 14M6 14h6M17 9v8M13.5 12.5h7"/>',
     list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
-    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
     moon: '<path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/>',
     wifi: '<path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01M3 3l18 18"/>',
     hash: '<path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/>',
     bookmark: '<path d="M6 3h12v18l-6-4.5L6 21z"/>',
     menu: '<circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/>',
     size: '<path d="M3 19l4.5-12L12 19M4.7 14.5h5.6M15 19l3-8 3 8M16 16.5h4"/>',
-    heart: '<path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/>',
   };
   var FEATURES = [
     { icon: 'book', label: 'Vos recueils', img: 'collections-dark.png',
@@ -146,8 +389,8 @@
       points: ['Comme dans le recueil papier', 'Un seul toucher pour ouvrir le chant', 'Idéal pour suivre l’assemblée'] },
     { icon: 'text', label: 'Lecture confortable', img: 'song-dark.png',
       title: 'Des paroles claires, faites pour chanter',
-      desc: 'Le numéro en en-tête, les couplets numérotés et le refrain mis en valeur, une seule fois, juste après le premier couplet.',
-      points: ['Couplets numérotés', 'Refrain encadré, sans répétitions inutiles', 'Mise en page aérée, facile à suivre'] },
+      desc: 'Le numéro en en-tête, les couplets numérotés et le refrain mis en valeur, écrit une seule fois pour garder la page courte. Le bouton Projeter le remet après chaque couplet.',
+      points: ['Couplets numérotés', 'Refrain encadré, sans répétitions inutiles', 'Bouton Projeter juste au-dessus des paroles'] },
     { icon: 'size', label: 'Taille du texte', img: 'song-big.png',
       title: 'Agrandissez le texte selon vos yeux',
       desc: 'Deux boutons, A- et A+, pour lire confortablement, de près comme à distance.',
@@ -170,7 +413,7 @@
       points: ['Thème clair ou sombre', 'Idéal pour les veillées', 'Votre préférence est mémorisée'] },
     { icon: 'wifi', label: 'Sans internet', img: 'offline.png',
       title: 'Aucune connexion nécessaire',
-      desc: 'Tous les chants sont déjà dans l’application. Lisez-les partout, sans forfait.',
+      desc: 'Tous les chants sont déjà dans l’application. Lisez-les et projetez-les partout, sans forfait.',
       points: ['Fonctionne hors ligne', 'Rien à charger ni à attendre', 'Parfait à l’église ou en voyage'] },
   ];
 
@@ -259,7 +502,7 @@
   }
 
   /* ---------- Reveal on scroll + count up ---------- */
-  var revealTargets = $$('.section h2, .section-lead, .stat, .card, .family-art, .family-copy, .offline-art, .offline-copy, .faq details, .contact-card, .explorer');
+  var revealTargets = $$('.section h2, .section-lead, .stat, .card, .family-art, .family-copy, .offline-art, .offline-copy, .faq details, .contact-card, .explorer, .pfeature, .bigscreen, .release, .steps-big li');
   if ('IntersectionObserver' in window && !reduceMotion) {
     revealTargets.forEach(function (el) { el.classList.add('reveal'); });
     var io = new IntersectionObserver(function (entries) {

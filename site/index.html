@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Recueil CMI — Plus de 850 chants, même sans internet</title>
-  <meta name="description" content="Le Recueil CMI rassemble plus de 850 chants en français, anglais, kiswahili, lingala, tshiluba et kikongo. Gratuit, sur Android, iPhone et web, et lisible sans internet." />
-  <meta name="theme-color" content="#070d1f" />
+  <title>Recueil CMI — Chantez, projetez, partagez · 850 chants hors ligne</title>
+  <meta name="description" content="Le Recueil CMI rassemble plus de 850 chants en six langues, lisibles sans internet. Nouveau : le mode Projection affiche couplet et refrain en grand, en paysage. Android, iPhone et web, gratuit." />
+  <meta name="theme-color" content="#0a0e1a" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Recueil CMI — Chantez et louez le Seigneur" />
-  <meta property="og:description" content="Plus de 850 chants en plusieurs langues, gratuits et lisibles sans internet. Android, iPhone et web." />
+  <meta property="og:title" content="Recueil CMI — Chantez, projetez, partagez" />
+  <meta property="og:description" content="Plus de 850 chants hors ligne, et le nouveau mode Projection : couplet, refrain, couplet, refrain, en grand et en paysage." />
+  <meta property="og:image" content="/images/logo-512.png" />
   <meta property="og:locale" content="fr_FR" />
 
   <link rel="icon" type="image/png" href="/images/logo.png" />
@@ -17,7 +18,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/styles.css" />
 
   <!-- Apply the saved theme before first paint (no flash). -->
@@ -39,9 +40,9 @@
       </a>
 
       <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="#projection">Projection <span class="new-dot">Nouveau</span></a>
         <a href="#fonctionnalites">Fonctionnalités</a>
         <a href="#telecharger">Télécharger</a>
-        <a href="#langues">Langues</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -71,11 +72,11 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Centre Missionnaire de Pascal</p>
-          <h1>Chantez.<br />Louez.<br /><span class="accent">Partagez.</span></h1>
+          <a class="badge-new" href="#projection"><b>Nouveau</b> Version <span data-version>2.0.2</span> · le mode Projection</a>
+          <h1>Chantez.<br />Projetez.<br /><em>Partagez.</em></h1>
           <p class="lead">
-            Plus de <strong>850 chants</strong> en français, anglais, kiswahili, lingala, tshiluba et kikongo.
-            Pour toute personne qui désire louer le Seigneur et apprendre les chants, <strong>même sans internet</strong>.
+            Plus de <strong>850 chants</strong> en français, anglais, kiswahili, lingala, tshiluba et kikongo, <strong>même sans internet</strong>.
+            Et maintenant, un seul bouton pour <strong>projeter le chant en grand</strong>, couplet après couplet, refrain compris.
           </p>
           <div class="cta-row">
             <a class="btn btn-primary" data-apk href="/downloads/recueil-cmi.apk" download>
@@ -90,11 +91,12 @@
           <p class="hero-meta">Gratuit · Android, iPhone et web · Fonctionne sans internet</p>
         </div>
 
-        <div class="hero-phones" aria-hidden="true">
-          <div class="phone phone-side phone-left"><img src="/images/shots/collections-light.png" alt="" loading="eager" /></div>
-          <div class="phone phone-main"><img src="/images/shots/song-dark.png" alt="" loading="eager" /></div>
-          <div class="phone phone-side phone-right"><img src="/images/shots/playlists.png" alt="" loading="eager" /></div>
-          <span class="note n1">♪</span><span class="note n2">♫</span><span class="note n3">♩</span>
+        <div class="hero-visual">
+          <div class="phone" aria-hidden="true"><img src="/images/shots/song-dark.png" alt="" loading="eager" /></div>
+          <div class="device is-mini" data-demo="hero">
+            <div class="screen" role="img" aria-label="Aperçu du mode Projection : les paroles s’affichent en grand, en paysage"></div>
+          </div>
+          <span class="note n1" aria-hidden="true">♪</span><span class="note n2" aria-hidden="true">♫</span><span class="note n3" aria-hidden="true">♩</span>
         </div>
       </div>
     </section>
@@ -107,8 +109,102 @@
       <div class="stat"><strong>100 %</strong><span>gratuit</span></div>
     </section>
 
+    <!-- PROJECTION -->
+    <section class="section proj-section" id="projection">
+      <div class="wrap">
+        <p class="eyebrow center">Nouveauté de la version 2.0.2</p>
+        <h2 class="center">Projetez le chant, <em style="font-style:italic;color:var(--gold)">sans rien préparer</em></h2>
+        <p class="section-lead center">
+          Un bouton, et le chant passe en plein écran, en paysage, avec des lettres bien grandes. Le refrain revient tout seul après chaque couplet,
+          comme on le chante. Essayez ci-dessous : touchez l’écran pour avancer.
+        </p>
+
+        <div class="proj-main">
+          <div class="proj-demo">
+            <div class="seg" role="group" aria-label="Choisir un exemple">
+              <button type="button" data-song="refrain" aria-pressed="true">Chant avec refrain</button>
+              <button type="button" data-song="plain" aria-pressed="false">Chant sans refrain</button>
+            </div>
+
+            <div class="device" data-demo="main">
+              <div class="screen" role="group" aria-label="Démonstration interactive du mode Projection"></div>
+            </div>
+
+            <div class="order">
+              <p class="order-label">Ordre de projection</p>
+              <ol class="order-list" id="order-list" aria-label="Diapositives du chant"></ol>
+              <p class="demo-hint" id="order-hint"></p>
+            </div>
+          </div>
+
+          <div class="proj-how">
+            <ol class="steps-big">
+              <li>
+                <h3>Ouvrez un chant, touchez « Projeter »</h3>
+                <p>Le bouton se trouve juste au-dessus des paroles. Aucun réglage, aucun fichier à préparer.</p>
+              </li>
+              <li>
+                <h3>L’écran passe en paysage</h3>
+                <p>Sur téléphone comme sur tablette, l’écran se met à l’horizontale tout seul, et revient en portrait quand vous fermez.</p>
+              </li>
+              <li>
+                <h3>Avancez d’un toucher</h3>
+                <p>Touchez à droite pour continuer, à gauche pour revenir. Le titre s’affiche d’abord, puis couplet, refrain, couplet, refrain…</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="pfeatures">
+          <article class="pfeature">
+            <div class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M6 9.5v5"/><path d="M19 4.5l2 1.5-2 1.5"/></svg></div>
+            <h3>Paysage automatique</h3>
+            <p>Téléphone ou tablette : l’écran se verrouille à l’horizontale pendant la projection, puis le reste de l’app reste en portrait.</p>
+          </article>
+          <article class="pfeature">
+            <div class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg></div>
+            <h3>Le refrain revient après chaque couplet</h3>
+            <p>Dans le recueil, le refrain n’est écrit qu’une fois. À la projection, il suit chaque couplet. Sans refrain, on passe de couplet en couplet.</p>
+          </article>
+          <article class="pfeature">
+            <div class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l4.5-12L12 19M4.7 14.5h5.6M15 19l3-8 3 8M16 16.5h4"/></svg></div>
+            <h3>Texte qui s’adapte</h3>
+            <p>La taille des lettres s’ajuste à la longueur du couplet pour tout afficher. Les boutons A− et A+ permettent d’affiner.</p>
+          </article>
+          <article class="pfeature">
+            <div class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></div>
+            <h3>Fond sombre ou clair</h3>
+            <p>Lettres claires sur fond noir par défaut, idéal pour un projecteur ou une salle sombre. Un bouton bascule en fond clair.</p>
+          </article>
+          <article class="pfeature">
+            <div class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <h3>L’écran reste allumé</h3>
+            <p>Plus d’écran qui s’éteint en plein chant : la veille est suspendue tant que la projection est ouverte.</p>
+          </article>
+          <article class="pfeature">
+            <div class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="11" rx="2"/><path d="M8 20h8M12 16v4M7 9h5M7 12h8"/></svg></div>
+            <h3>Pensé aussi pour l’ordinateur</h3>
+            <p>Sur la version web, la projection passe en plein écran et se pilote au clavier : flèches ou espace pour avancer, Échap pour quitter.</p>
+          </article>
+        </div>
+
+        <aside class="bigscreen" aria-label="Projeter sur un grand écran">
+          <div class="bs-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <div>
+            <h3>Sur un grand écran ou un projecteur</h3>
+            <p>Branchez votre téléphone ou votre tablette, ouvrez la projection, et toute l’assemblée suit le chant.</p>
+            <ul>
+              <li>Câble HDMI</li>
+              <li>Recopie d’écran (Miracast, Chromecast)</li>
+              <li>AirPlay sur iPhone et iPad</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
     <!-- FONCTIONNALITES -->
-    <section class="section" id="fonctionnalites">
+    <section class="section section-alt" id="fonctionnalites">
       <div class="wrap">
         <p class="eyebrow center">Fonctionnalités</p>
         <h2 class="center">Tout pour bien chanter, dans la paume de la main</h2>
@@ -133,11 +229,19 @@
     </section>
 
     <!-- TELECHARGER -->
-    <section class="section section-alt" id="telecharger">
+    <section class="section" id="telecharger">
       <div class="wrap">
         <p class="eyebrow center">Télécharger</p>
         <h2 class="center">Installez le Recueil CMI en 1 minute</h2>
         <p class="section-lead center">Choisissez votre appareil. Scannez le QR code avec votre téléphone, ou touchez le bouton.</p>
+
+        <div class="release">
+          <b>v<span data-version>2.0.2</span></b>
+          <div>
+            <strong>Nouveau : le mode Projection</strong>
+            <p>Projetez couplets et refrains en grand, en paysage. Pensez à <strong>mettre à jour</strong> l’app : installez simplement le nouvel APK par-dessus l’ancien, vos playlists et favoris sont conservés.</p>
+          </div>
+        </div>
 
         <div class="cards">
           <!-- Android -->
@@ -145,14 +249,14 @@
             <header class="card-head">
               <span class="chip chip-green">Android</span>
               <h3>Application Android (APK)</h3>
-              <p>Le fichier à installer directement sur votre téléphone Android.</p>
+              <p>Le fichier à installer directement sur votre téléphone ou votre tablette Android.</p>
             </header>
 
             <a class="btn btn-primary btn-block" data-apk href="/downloads/recueil-cmi.apk" download>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
               Télécharger l’APK · <span data-apk-size>25 Mo</span>
             </a>
-            <p class="file-meta">Version <span data-version>2.0.1</span> · recueil-cmi.apk</p>
+            <p class="file-meta">Version <span data-version>2.0.2</span> · recueil-cmi.apk</p>
 
             <div class="qr-block">
               <div class="qr" id="qr-apk" role="img" aria-label="QR code pour télécharger l’application Android"></div>
@@ -174,7 +278,7 @@
             <header class="card-head">
               <span class="chip chip-blue">iPhone · Android · Ordinateur</span>
               <h3>Version web installable (PWA)</h3>
-              <p>La même application, sans fichier à télécharger. Idéale pour iPhone.</p>
+              <p>La même application, sans fichier à télécharger, projection comprise. Idéale pour iPhone.</p>
             </header>
 
             <a class="btn btn-primary btn-block" data-pwa href="https://chant-app.vercel.app" target="_blank" rel="noopener">
@@ -211,14 +315,14 @@
               <li>Cliquez sur l’icône <strong>Installer</strong> à droite de la barre d’adresse.</li>
               <li>Confirmez avec <strong>Installer</strong>.</li>
             </ol>
-            <p class="tip">Ouvrez l’app <strong>une première fois avec internet</strong> : ensuite, elle fonctionne partout, même hors connexion.</p>
+            <p class="tip">Ouvrez l’app <strong>une première fois avec internet</strong> : ensuite, elle fonctionne partout, même hors connexion. Sur iPhone, <strong>tournez l’appareil</strong> en paysage pour la projection.</p>
           </article>
         </div>
       </div>
     </section>
 
     <!-- LANGUES / FAMILLE -->
-    <section class="section" id="langues">
+    <section class="section section-alt" id="langues">
       <div class="wrap family">
         <div class="family-art">
           <img src="/images/family.svg" alt="Une famille chante ensemble autour du Recueil CMI" width="360" height="260" />
@@ -239,19 +343,19 @@
     </section>
 
     <!-- HORS LIGNE -->
-    <section class="section section-alt">
+    <section class="section">
       <div class="wrap offline">
         <div class="offline-copy">
           <p class="eyebrow">Sans internet</p>
           <h2>Tous les chants sont déjà dans l’application</h2>
           <p>
-            Pas de connexion ? Pas de problème. Lisez vos chants à l’église, en voyage ou à la maison : rien à charger,
+            Pas de connexion ? Pas de problème. Lisez et projetez vos chants à l’église, en voyage ou à la maison : rien à charger,
             rien à attendre, et aucun forfait consommé.
           </p>
           <ul class="checks">
             <li>854 chants disponibles hors connexion</li>
-            <li>Vos playlists et favoris restent sur votre téléphone</li>
-            <li>Texte réglable, thème clair ou sombre</li>
+            <li>La projection fonctionne aussi sans internet</li>
+            <li>Vos playlists et favoris restent sur votre appareil</li>
           </ul>
         </div>
         <div class="offline-art">
@@ -261,22 +365,46 @@
     </section>
 
     <!-- FAQ -->
-    <section class="section" id="faq">
+    <section class="section section-alt" id="faq">
       <div class="wrap narrow">
         <p class="eyebrow center">Questions fréquentes</p>
         <h2 class="center">Vous avez une question ?</h2>
         <div class="faq">
           <details>
+            <summary>Comment projeter un chant ?</summary>
+            <p>Ouvrez le chant, puis touchez le bouton <strong>Projeter</strong>. L’écran passe en paysage et affiche d’abord le titre. Touchez à droite pour avancer, à gauche pour revenir, et la croix pour quitter.</p>
+          </details>
+          <details>
+            <summary>Pourquoi le refrain revient-il après chaque couplet ?</summary>
+            <p>Parce que c’est ainsi qu’on chante. Dans la lecture normale, le refrain n’est écrit qu’une fois pour garder la page courte. Pendant la projection, il est automatiquement remis après chaque couplet. Les chants sans refrain s’enchaînent couplet après couplet.</p>
+          </details>
+          <details>
+            <summary>Le texte est trop petit ou trop grand sur mon projecteur.</summary>
+            <p>La taille s’adapte déjà à chaque couplet. Utilisez <strong>A−</strong> et <strong>A+</strong> dans la barre du bas pour ajuster, et le bouton soleil ou lune pour passer du fond noir au fond clair.</p>
+          </details>
+          <details>
+            <summary>Comment afficher la projection sur un projecteur ou une télévision ?</summary>
+            <p>Branchez votre téléphone ou votre tablette avec un câble HDMI, ou utilisez la recopie d’écran de votre appareil (Miracast ou Chromecast sur Android, AirPlay sur iPhone et iPad). Ouvrez ensuite la projection : elle s’affiche en grand sur l’écran.</p>
+          </details>
+          <details>
+            <summary>L’écran ne passe pas en paysage sur mon iPhone.</summary>
+            <p>Sur la version web pour iPhone, Safari n’autorise pas le verrouillage automatique. Tournez simplement l’iPhone à l’horizontale, et vérifiez que le verrouillage de l’orientation n’est pas activé dans le centre de contrôle.</p>
+          </details>
+          <details>
             <summary>L’application est-elle gratuite ?</summary>
             <p>Oui, entièrement gratuite, sans publicité ni compte à créer.</p>
           </details>
           <details>
-            <summary>Faut-il internet pour lire les chants ?</summary>
+            <summary>Faut-il internet pour lire ou projeter les chants ?</summary>
             <p>Non. Les chants sont dans l’application. Pour la version web, ouvrez-la une première fois avec internet : elle fonctionne ensuite hors connexion.</p>
           </details>
           <details>
             <summary>Android me dit que l’installation est bloquée. Que faire ?</summary>
             <p>C’est normal pour une application installée en dehors du Play Store. Touchez <strong>Paramètres</strong> dans le message d’Android et autorisez l’installation depuis votre navigateur, puis relancez l’installation.</p>
+          </details>
+          <details>
+            <summary>Comment mettre à jour vers la version <span data-version>2.0.2</span> ?</summary>
+            <p>Téléchargez le nouvel APK et installez-le : il remplace l’ancienne version et conserve vos playlists et vos favoris. Sur la version web, rechargez simplement la page.</p>
           </details>
           <details>
             <summary>Comment l’installer sur iPhone ?</summary>
@@ -320,6 +448,7 @@
       <a class="brand" href="#top"><img src="/images/logo.png" width="32" height="32" alt="" /><span>Recueil CMI</span></a>
       <p>© <span data-year>2026</span> Centre Missionnaire de Pascal. Tous droits réservés.</p>
       <nav aria-label="Liens du pied de page">
+        <a href="#projection">Projection</a>
         <a href="#fonctionnalites">Fonctionnalités</a>
         <a href="#telecharger">Télécharger</a>
         <a href="#faq">FAQ</a>
