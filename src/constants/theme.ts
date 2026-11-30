@@ -23,6 +23,9 @@ export const Colors = {
   },
 } as const;
 
+/** The warm "Projeter" button colour (same gold as the projection screen). */
+export const Gold = { background: '#d9a93a', text: '#1a1205' } as const;
+
 export type ThemeColors = (typeof Colors)[keyof typeof Colors];
 
 export const Spacing = {

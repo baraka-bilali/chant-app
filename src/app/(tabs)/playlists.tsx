@@ -3,8 +3,10 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
+import { WidePlaylists } from '@/components/wide-playlists';
 import { Spacing } from '@/constants/theme';
 import { useApp } from '@/context/app-context';
+import { useIsWide } from '@/hooks/use-layout';
 import { useTheme } from '@/hooks/use-theme';
 import { useI18n } from '@/i18n';
 import { confirmAction } from '@/lib/confirm';
@@ -14,11 +16,14 @@ export default function PlaylistsScreen() {
   const router = useRouter();
   const { t, plural } = useI18n();
   const { playlists, createPlaylist, deletePlaylist } = useApp();
+  const wide = useIsWide();
   const [name, setName] = useState('');
 
   const create = () => {
     if (createPlaylist(name)) setName('');
   };
+
+  if (wide) return <WidePlaylists />;
 
   return (
     <View style={styles.container}>

@@ -7,9 +7,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FontSizeControls } from '@/components/font-size-controls';
 import { LyricsView } from '@/components/lyrics-view';
 import { PlaylistPicker } from '@/components/playlist-picker';
-import { Spacing } from '@/constants/theme';
+import { CollectionSplit } from '@/components/collection-split';
+import { Gold, Spacing } from '@/constants/theme';
 import { useApp } from '@/context/app-context';
-import { songsById } from '@/data/collections';
+import { collections, songsById } from '@/data/collections';
+import { useIsWide } from '@/hooks/use-layout';
 import { useTheme } from '@/hooks/use-theme';
 import { useI18n } from '@/i18n';
 
@@ -21,6 +23,7 @@ export default function SongScreen() {
   const { t } = useI18n();
   const { isFavorite, toggleFavorite, playlists } = useApp();
   const [pickerOpen, setPickerOpen] = useState(false);
+  const wide = useIsWide();
   const song = songsById.get(id);
 
   if (!song) {
@@ -31,6 +34,17 @@ export default function SongScreen() {
     );
   }
 
+  // Wide screens: the song opens in the two-pane layout of its collection.
+  const collection = collections.find((c) => c.songs.includes(song));
+  if (wide && collection) {
+    return (
+      <>
+        <Stack.Screen options={{ headerShown: false }} />
+        <CollectionSplit key={song.id} collection={collection} initialSongId={song.id} />
+      </>
+    );
+  }
+
   const favorite = isFavorite(song.id);
   const inPlaylist = playlists.some((p) => p.songIds.includes(song.id));
 
@@ -38,6 +52,7 @@ export default function SongScreen() {
     <>
       <Stack.Screen
         options={{
+          headerShown: true,
           title: String(song.number),
           headerRight: () => (
             <View style={styles.headerActions}>
@@ -75,9 +90,9 @@ export default function SongScreen() {
             accessibilityRole="button"
             accessibilityLabel={t('project.button')}
             onPress={() => router.push({ pathname: '/project/[id]', params: { id: song.id } })}
-            style={[styles.projectButton, { backgroundColor: theme.accent }]}>
-            <Ionicons name="tv-outline" size={20} color={theme.onAccent} />
-            <Text style={[styles.projectLabel, { color: theme.onAccent }]}>{t('project.button')}</Text>
+            style={[styles.projectButton, { backgroundColor: Gold.background }]}>
+            <Ionicons name="tv-outline" size={20} color={Gold.text} />
+            <Text style={[styles.projectLabel, { color: Gold.text }]}>{t('project.button')}</Text>
           </Pressable>
           <FontSizeControls />
         </View>

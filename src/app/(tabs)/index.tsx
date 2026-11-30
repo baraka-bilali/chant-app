@@ -3,8 +3,10 @@ import { useCallback } from 'react';
 import { ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
 import { CollectionCover } from '@/components/collection-cover';
+import { WideHome } from '@/components/wide-home';
 import { Spacing } from '@/constants/theme';
 import { collections } from '@/data/collections';
+import { useIsWide } from '@/hooks/use-layout';
 import { useTheme } from '@/hooks/use-theme';
 import { useI18n } from '@/i18n';
 
@@ -17,6 +19,7 @@ export default function CollectionsScreen() {
   const router = useRouter();
   const { t, plural } = useI18n();
   const { width } = useWindowDimensions();
+  const wide = useIsWide();
 
   const columns = width >= 900 ? 4 : width >= 640 ? 3 : 2;
   const available = Math.min(width, 1100) - PADDING * 2;
@@ -26,6 +29,8 @@ export default function CollectionsScreen() {
     (id: string) => router.push({ pathname: '/collection/[id]', params: { id } }),
     [router],
   );
+
+  if (wide) return <WideHome />;
 
   return (
     <ScrollView contentContainerStyle={[styles.content, { padding: PADDING }]}>

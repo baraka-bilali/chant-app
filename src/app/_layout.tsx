@@ -5,6 +5,7 @@ import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
 import { Platform, useColorScheme } from 'react-native';
 
+import { WideShell } from '@/components/wide-shell';
 import { AppProvider, useApp } from '@/context/app-context';
 import { useTheme } from '@/hooks/use-theme';
 import { useI18n } from '@/i18n';
@@ -50,6 +51,7 @@ function Navigator() {
   return (
     <ThemeProvider value={navigationTheme}>
       <StatusBar style={isLight ? 'dark' : 'light'} />
+      <WideShell>
       <Stack screenOptions={{ contentStyle: { backgroundColor: theme.background } }}>
         {/* First launch: only the welcome screens are reachable until they are completed or skipped. */}
         <Stack.Protected guard={!onboardingDone} redirectTo="/">
@@ -66,6 +68,7 @@ function Navigator() {
           <Stack.Screen name="info" options={{ title: t('info.title'), headerBackTitle: t('common.back') }} />
         </Stack.Protected>
       </Stack>
+      </WideShell>
     </ThemeProvider>
   );
 }

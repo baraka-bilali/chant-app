@@ -12,15 +12,22 @@ type Props = {
   onPress: (songId: string) => void;
   /** Optional action shown on the right (e.g. remove from playlist). */
   onRemove?: (songId: string) => void;
+  /** Highlighted row (the song open in the two-pane layout). */
+  selected?: boolean;
 };
 
 /** One line per song: its number and its name (one single title, normal case). */
-export const SongRow = memo(function SongRow({ song, onPress, onRemove }: Props) {
+export const SongRow = memo(function SongRow({ song, onPress, onRemove, selected }: Props) {
   const theme = useTheme();
   const { t } = useI18n();
 
   return (
-    <View style={[styles.row, { borderBottomColor: theme.border }]}>
+    <View
+      style={[
+        styles.row,
+        { borderBottomColor: theme.border },
+        selected && { backgroundColor: theme.chorusBackground, borderLeftWidth: 3, borderLeftColor: theme.accent },
+      ]}>
       <Pressable
         accessibilityRole="button"
         onPress={() => onPress(song.id)}

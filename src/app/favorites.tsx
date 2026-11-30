@@ -32,6 +32,7 @@ export default function FavoritesScreen() {
     <>
       <Stack.Screen options={{ title: t('favorites.title') }} />
       <FlatList
+        style={styles.list}
         data={songs}
         keyExtractor={(song) => song.id}
         renderItem={({ item }) => <SongRow song={item} onPress={openSong} onRemove={toggleFavorite} />}
@@ -50,6 +51,7 @@ export default function FavoritesScreen() {
 }
 
 const styles = StyleSheet.create({
+  list: { width: '100%', maxWidth: 900, alignSelf: 'center' },
   emptyContainer: { flexGrow: 1, justifyContent: 'center' },
   empty: { alignItems: 'center', gap: Spacing.three, padding: Spacing.four },
   icon: { width: 88, height: 88, borderRadius: 44, alignItems: 'center', justifyContent: 'center' },
