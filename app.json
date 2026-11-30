@@ -3,7 +3,7 @@
     "name": "Recueil CMI",
     "slug": "chant-app",
     "version": "2.0.1",
-    "orientation": "portrait",
+    "orientation": "default",
     "icon": "./assets/images/icon.png",
     "scheme": "chantapp",
     "userInterfaceStyle": "automatic",
@@ -39,6 +39,12 @@
         }
       ],
       "expo-font",
+      [
+        "expo-screen-orientation",
+        {
+          "initialOrientation": "PORTRAIT"
+        }
+      ],
       [
         "expo-build-properties",
         {

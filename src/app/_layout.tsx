@@ -60,6 +60,7 @@ function Navigator() {
           <Stack.Screen name="collection/[id]" options={{ title: '', headerBackTitle: t('common.back') }} />
           <Stack.Screen name="numbers/[id]" options={{ title: t('numbers.title'), headerBackTitle: t('common.back') }} />
           <Stack.Screen name="song/[id]" options={{ title: '', headerBackTitle: t('common.back') }} />
+          <Stack.Screen name="project/[id]" options={{ headerShown: false, animation: 'fade', gestureEnabled: false }} />
           <Stack.Screen name="playlist/[id]" options={{ title: t('playlists.title'), headerBackTitle: t('common.back') }} />
           <Stack.Screen name="favorites" options={{ title: t('favorites.title'), headerBackTitle: t('common.back') }} />
           <Stack.Screen name="info" options={{ title: t('info.title'), headerBackTitle: t('common.back') }} />

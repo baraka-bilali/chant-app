@@ -1,5 +1,5 @@
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
-import { Stack, useLocalSearchParams } from 'expo-router';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -16,6 +16,7 @@ import { useI18n } from '@/i18n';
 export default function SongScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const theme = useTheme();
+  const router = useRouter();
   const insets = useSafeAreaInsets();
   const { t } = useI18n();
   const { isFavorite, toggleFavorite, playlists } = useApp();
@@ -70,6 +71,14 @@ export default function SongScreen() {
         <Text style={[styles.title, { color: theme.text }]}>{song.name}</Text>
 
         <View style={styles.actions}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('project.button')}
+            onPress={() => router.push({ pathname: '/project/[id]', params: { id: song.id } })}
+            style={[styles.projectButton, { backgroundColor: theme.accent }]}>
+            <Ionicons name="tv-outline" size={20} color={theme.onAccent} />
+            <Text style={[styles.projectLabel, { color: theme.onAccent }]}>{t('project.button')}</Text>
+          </Pressable>
           <FontSizeControls />
         </View>
 
@@ -88,9 +97,18 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'center',
-    justifyContent: 'flex-end',
+    justifyContent: 'space-between',
     gap: Spacing.two,
   },
+  projectButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two,
+    height: 40,
+    paddingHorizontal: Spacing.three,
+    borderRadius: 10,
+  },
+  projectLabel: { fontSize: 15, fontWeight: '700' },
   headerActions: { flexDirection: 'row', alignItems: 'center' },
   headerButton: { paddingHorizontal: 8, paddingVertical: 4 },
 });
