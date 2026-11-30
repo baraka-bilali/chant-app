@@ -13,7 +13,7 @@ import { useI18n } from '@/i18n';
 export function ContactButtons() {
   const theme = useTheme();
   const { t } = useI18n();
-  const subject = `Recueil CMI ${Constants.expoConfig?.version ?? ''} — ${t('contact.subject')}`.trim();
+  const subject = `Recueil CMP ${Constants.expoConfig?.version ?? ''} — ${t('contact.subject')}`.trim();
 
   if (!hasContact) {
     return (

@@ -27,7 +27,7 @@ export function IntroScene() {
           <LogoMark size={320} draw={draw} neck={Math.min(1, neck)} notes={notes} dove={dove} />
         </div>
         <Rise delay={72}>
-          <Title size={112}>Recueil CMI</Title>
+          <Title size={112}>Recueil CMP</Title>
         </Rise>
         <div style={{ display: 'flex', gap: 26 }}>
           {words.map((w, i) => (
@@ -325,7 +325,7 @@ function IphoneScreen() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, background: '#fff', borderRadius: 16, padding: 14 }}>
           <Img src={staticFile('app-icon.png')} style={{ width: 58, height: 58, borderRadius: 14 }} />
           <div style={{ fontFamily }}>
-            <div style={{ fontWeight: 700, fontSize: 21, color: '#111' }}>Recueil CMI</div>
+            <div style={{ fontWeight: 700, fontSize: 21, color: '#111' }}>Recueil CMP</div>
             <div style={{ fontSize: 17, color: '#6b7280' }}>{URL_TEXT}</div>
           </div>
         </div>
@@ -356,7 +356,7 @@ function IphoneScreen() {
         <div style={{ marginTop: 20, background: '#fff', borderRadius: 16, padding: 18, display: 'flex', gap: 18, alignItems: 'center' }}>
           <Img src={staticFile('app-icon.png')} style={{ width: 92, height: 92, borderRadius: 22 }} />
           <div style={{ fontFamily }}>
-            <div style={{ fontWeight: 700, fontSize: 24, color: '#111' }}>Recueil CMI</div>
+            <div style={{ fontWeight: 700, fontSize: 24, color: '#111' }}>Recueil CMP</div>
             <div style={{ fontSize: 18, color: '#6b7280', marginTop: 6 }}>https://{URL_TEXT}/</div>
           </div>
         </div>
@@ -380,7 +380,7 @@ function IphoneScreen() {
               <div style={{ position: 'absolute', inset: -14, borderRadius: 28, boxShadow: `0 0 ${20 + glow * 26}px rgba(255,255,255,${0.4 + glow * 0.4})` }} />
               <Img src={staticFile('app-icon.png')} style={{ width: 74, height: 74, borderRadius: 18, position: 'relative' }} />
             </div>
-            <div style={{ fontFamily, fontSize: 14, fontWeight: 700, color: '#fff' }}>Recueil CMI</div>
+            <div style={{ fontFamily, fontSize: 14, fontWeight: 700, color: '#fff' }}>Recueil CMP</div>
           </div>
         </div>
         <div style={{ position: 'absolute', left: 18, right: 18, bottom: 22, height: 104, borderRadius: 34, background: 'rgba(255,255,255,0.22)', display: 'flex', justifyContent: 'space-around', alignItems: 'center' }}>
@@ -575,7 +575,7 @@ export function OutroScene() {
           <LogoMark size={250} />
         </div>
         <Rise delay={10}>
-          <Title size={100} style={{ marginTop: 40 }}>Recueil CMI</Title>
+          <Title size={100} style={{ marginTop: 40 }}>Recueil CMP</Title>
         </Rise>
         <Rise delay={20}>
           <div style={{ fontFamily, fontWeight: 800, fontStyle: 'italic', fontSize: 58, color: C.accent, marginTop: 18 }}>Que le Seigneur vous bénisse !</div>

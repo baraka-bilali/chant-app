@@ -174,7 +174,7 @@ const INK = '#ffffff';
 const STAFF = '#7fb2ff';
 const PAGE_BG = '#1d4ed8';
 
-/** The Recueil CMI logo (white on blue), animated: pages draw, neck rises, notes and dove arrive. */
+/** The Recueil CMP logo (white on blue), animated: pages draw, neck rises, notes and dove arrive. */
 export function LogoMark({ size, draw = 1, neck = 1, notes = 1, dove = 1 }: { size: number; draw?: number; neck?: number; notes?: number; dove?: number }) {
   const dash = (v: number) => ({ pathLength: 1, strokeDasharray: 1, strokeDashoffset: 1 - v });
   return (

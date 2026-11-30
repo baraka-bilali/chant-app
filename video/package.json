@@ -1,13 +1,13 @@
 {
-  "name": "recueil-cmi-video",
+  "name": "recueil-cmp-video",
   "version": "1.0.0",
   "private": true,
-  "description": "Motion design presentation video of the Recueil CMI app (Remotion)",
+  "description": "Motion design presentation video of the Recueil CMP app (Remotion)",
   "scripts": {
     "studio": "remotion studio",
     "music": "node make-music.js",
-    "render": "remotion render Presentation out/recueil-cmi-4k.mp4 --codec=h264 --crf=16",
-    "render:hd": "remotion render Presentation out/recueil-cmi-1080p.mp4 --codec=h264 --scale=0.5"
+    "render": "remotion render Presentation out/recueil-cmp-4k.mp4 --codec=h264 --crf=16",
+    "render:hd": "remotion render Presentation out/recueil-cmp-1080p.mp4 --codec=h264 --scale=0.5"
   },
   "dependencies": {
     "@remotion/cli": "4.0.547",

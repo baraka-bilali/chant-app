@@ -25,7 +25,7 @@ function writeTextFiles() {
   const placement = lines
     .map((l) => `${l.id}.mp3  →  à ${l.start.toFixed(1)} s dans la vidéo\n    « ${l.text} »`)
     .join('\n\n');
-  fs.writeFileSync(path.join(outDir, 'placement.txt'), `Voix off — Recueil CMI\nPlacement de chaque phrase (vidéo de 79 s)\n\n${placement}\n`, 'utf8');
+  fs.writeFileSync(path.join(outDir, 'placement.txt'), `Voix off — Recueil CMP\nPlacement de chaque phrase (vidéo de 79 s)\n\n${placement}\n`, 'utf8');
   fs.writeFileSync(path.join(outDir, 'texte-complet.txt'), fullText + '\n', 'utf8');
 }
 

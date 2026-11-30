@@ -1,4 +1,4 @@
-/* Recueil CMI — site de téléchargement (v2.0.2) */
+/* Recueil CMP — site de téléchargement (v2.0.2) */
 (function () {
   'use strict';
 
@@ -7,7 +7,7 @@
     // Address of the web app (PWA) deployed on Vercel.
     pwaUrl: 'https://chant-app.vercel.app',
     // APK file served by this site (see site/downloads/).
-    apkPath: '/downloads/recueil-cmi.apk',
+    apkPath: '/downloads/recueil-cmp.apk',
     version: '2.0.2',
     apkSize: '25 Mo',
     whatsapp: '243980139630',
@@ -25,7 +25,7 @@
   $$('[data-apk-size]').forEach(function (el) { el.textContent = CONFIG.apkSize; });
   $$('[data-version]').forEach(function (el) { el.textContent = CONFIG.version; });
   $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
-  var subject = 'Recueil CMI — signaler un problème';
+  var subject = 'Recueil CMP — signaler un problème';
   $$('[data-whatsapp]').forEach(function (a) {
     a.href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(subject);
   });

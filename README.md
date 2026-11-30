@@ -1,4 +1,4 @@
-# Recueil CMI
+# Recueil CMP
 
 Application mobile (Android + iOS, et web) du recueil de chants de la communauté, construite avec
 **Expo SDK 58**, **React Native 0.88**, **React 19** et **Expo Router**.
@@ -71,7 +71,7 @@ Un petit site statique (HTML/CSS/JS, sans build) présente l'application et perm
 bouton **APK Android**, lien vers la **version web (PWA)**, **deux QR codes** (APK et web) et un explorateur de fonctionnalités.
 
 - `site/index.html`, `site/css/styles.css`, `site/js/main.js` : le site. Les liens (adresse de la PWA, WhatsApp, e-mail, version, taille de l'APK) sont réglés en haut de `site/js/main.js` (`CONFIG`).
-- `site/downloads/recueil-cmi.apk` : le fichier APK proposé au téléchargement.
+- `site/downloads/recueil-cmp.apk` : le fichier APK proposé au téléchargement.
 - `site/images/shots/` : captures d'écran de l'app utilisées sur le site.
 - `site/js/qrcode.js` : générateur de QR codes (MIT), les codes sont créés dans le navigateur.
 
@@ -82,7 +82,7 @@ bouton **APK Android**, lien vers la **version web (PWA)**, **deux QR codes** (A
 2. Dans *Root Directory*, choisir **`site`** (Framework Preset : *Other*, aucune commande de build).
 3. *Deploy*. Le QR code de l'APK pointe automatiquement vers l'adresse du site.
 
-**Mettre à jour l'APK** : après un nouveau build (`eas build`), télécharger le nouvel APK depuis la page du build Expo, le remplacer dans `site/downloads/recueil-cmi.apk`, mettre à jour `version` et `apkSize` dans `CONFIG`, puis `git push`.
+**Mettre à jour l'APK** : après un nouveau build (`eas build`), télécharger le nouvel APK depuis la page du build Expo, le remplacer dans `site/downloads/recueil-cmp.apk`, mettre à jour `version` et `apkSize` dans `CONFIG`, puis `git push`.
 
 ## Vidéo de présentation (`video/`)
 Vidéo motion design (~1 min 20, 4K, voix off en français) réalisée avec [Remotion](https://www.remotion.dev) : présentation de l'app,
@@ -108,7 +108,7 @@ npm run music     # génère la musique de fond (public/music.wav)
 powershell -ExecutionPolicy Bypass -File voice/make-voice.ps1 -Voice "Microsoft Julie"   # voix off
 node voice/measure.js                                                                   # calage de la voix
 npm run studio    # aperçu et retouches dans le navigateur
-npm run render    # rend out/recueil-cmi-4k.mp4 (3840×2160)
+npm run render    # rend out/recueil-cmp-4k.mp4 (3840×2160)
 npm run render:hd # version 1080p plus légère pour WhatsApp
 ```
 Les textes (adresse web, téléphone, e-mail, adresse du site de téléchargement) se modifient dans `video/src/theme.ts` (`INFO`).

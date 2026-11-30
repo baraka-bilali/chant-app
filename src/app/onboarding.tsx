@@ -75,7 +75,7 @@ export default function OnboardingScreen() {
           <Image
             source={require('@/assets/images/icon.png')}
             style={{ width: artHeight * 0.82, height: artHeight * 0.82, borderRadius: 32 }}
-            accessibilityLabel="Recueil CMI"
+            accessibilityLabel="Recueil CMP"
           />
         </View>
       ),

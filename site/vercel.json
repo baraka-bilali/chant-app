@@ -1,12 +1,15 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/downloads/recueil-cmi.apk", "destination": "/downloads/recueil-cmp.apk", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/downloads/(.*)\\.apk",
       "headers": [
         { "key": "Content-Type", "value": "application/vnd.android.package-archive" },
-        { "key": "Content-Disposition", "value": "attachment; filename=\"recueil-cmi.apk\"" },
+        { "key": "Content-Disposition", "value": "attachment; filename=\"recueil-cmp.apk\"" },
         { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
       ]
     },

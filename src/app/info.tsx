@@ -21,7 +21,7 @@ export default function InfoScreen() {
   return (
     <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + Spacing.five }]}>
       <View style={styles.header}>
-        <Text style={[styles.title, { color: theme.text }]}>Recueil CMI</Text>
+        <Text style={[styles.title, { color: theme.text }]}>Recueil CMP</Text>
         <Text style={[styles.subtitle, { color: theme.muted }]}>{t('info.subtitle')}</Text>
       </View>
 
