@@ -1,7 +1,8 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Feather, Ionicons } from '@expo/vector-icons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { usePathname, useRouter } from 'expo-router';
-import { useState, type ComponentProps, type ReactNode } from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, Text, View, useColorScheme } from 'react-native';
+import { useCallback, useEffect, useState, type ComponentProps, type ReactNode } from 'react';
+import { Animated, Easing, Image, Pressable, ScrollView, StyleSheet, Text, View, useColorScheme } from 'react-native';
 
 import { LanguageSheet } from '@/components/language-sheet';
 import { Spacing } from '@/constants/theme';
@@ -15,6 +16,13 @@ type IconName = ComponentProps<typeof Ionicons>['name'];
 type Section = 'collections' | 'playlists' | 'favorites';
 
 const ICON = require('../../assets/images/icon.png');
+
+const SIDEBAR_KEY = 'sidebar.open';
+const SIDEBAR_FULL = 248;
+const SIDEBAR_RAIL = 88;
+/** Space kept at the left of the page while the sidebar is closed, for the reopen button. */
+const REOPEN_GUTTER = 56;
+const REOPEN_TOP = 30;
 
 function sectionOf(path: string): Section | null {
   if (path.startsWith('/playlist')) return 'playlists';
@@ -30,17 +38,76 @@ export function WideShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const hidden = pathname.startsWith('/onboarding') || pathname.startsWith('/project');
   const showSidebar = wide && onboardingDone && !hidden;
+  const full = useSidebarFull();
+  const theme = useTheme();
+  const { t } = useI18n();
+
+  // `open` is the user's choice; `progress` (1 = open, 0 = closed) drives the slide so it is smooth.
+  const [open, setOpen] = useState(true);
+  const [mounted, setMounted] = useState(true);
+  const [progress] = useState(() => new Animated.Value(1));
+
+  useEffect(() => {
+    AsyncStorage.getItem(SIDEBAR_KEY)
+      .then((stored) => {
+        if (stored !== '0') return;
+        progress.setValue(0);
+        setOpen(false);
+        setMounted(false);
+      })
+      .catch(() => {});
+  }, [progress]);
+
+  const toggle = useCallback(() => {
+    const next = !open;
+    setOpen(next);
+    AsyncStorage.setItem(SIDEBAR_KEY, next ? '1' : '0').catch(() => {});
+    if (next) setMounted(true);
+    Animated.timing(progress, {
+      toValue: next ? 1 : 0,
+      duration: 260,
+      easing: Easing.bezier(0.4, 0, 0.2, 1),
+      useNativeDriver: false,
+    }).start(({ finished }) => {
+      // Once closed, unmount the sidebar so its links can no longer be reached with Tab.
+      if (finished && !next) setMounted(false);
+    });
+  }, [open, progress]);
+
+  const width = progress.interpolate({ inputRange: [0, 1], outputRange: [0, full ? SIDEBAR_FULL : SIDEBAR_RAIL] });
+  // While closed, the page makes room for the reopen button so it never covers a title.
+  const gutter = progress.interpolate({ inputRange: [0, 1], outputRange: [REOPEN_GUTTER, 0] });
+  const reopenOpacity = progress.interpolate({ inputRange: [0, 0.5], outputRange: [1, 0], extrapolate: 'clamp' });
 
   // The same element tree in both cases, so the navigator is not remounted when the window is resized.
   return (
     <View style={styles.root}>
-      {showSidebar ? <Sidebar pathname={pathname} /> : null}
-      <View style={styles.content}>{children}</View>
+      {showSidebar ? (
+        <Animated.View style={[styles.slider, { width }]}>
+          {mounted ? <Sidebar pathname={pathname} onToggle={toggle} /> : null}
+        </Animated.View>
+      ) : null}
+      <Animated.View style={[styles.content, showSidebar && { paddingLeft: gutter }]}>{children}</Animated.View>
+      {showSidebar ? (
+        <Animated.View pointerEvents={open ? 'none' : 'auto'} style={[styles.reopen, { opacity: reopenOpacity }]}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('nav.showSidebar')}
+            onPress={toggle}
+            disabled={open}
+            style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [
+              styles.toggle,
+              (pressed || hovered) && { backgroundColor: theme.surface },
+            ]}>
+            <Feather name="sidebar" size={20} color={theme.muted} />
+          </Pressable>
+        </Animated.View>
+      ) : null}
     </View>
   );
 }
 
-function Sidebar({ pathname }: { pathname: string }) {
+function Sidebar({ pathname, onToggle }: { pathname: string; onToggle: () => void }) {
   const theme = useTheme();
   const router = useRouter();
   const { t, language } = useI18n();
@@ -77,16 +144,28 @@ function Sidebar({ pathname }: { pathname: string }) {
   return (
     <View
       accessibilityRole="navigation"
-      style={[styles.sidebar, { width: full ? 248 : 88, backgroundColor: theme.surface, borderRightColor: theme.border }]}>
+      style={[styles.sidebar, { width: full ? SIDEBAR_FULL : SIDEBAR_RAIL, backgroundColor: theme.surface, borderRightColor: theme.border }]}>
       <ScrollView contentContainerStyle={[styles.sidebarInner, !full && styles.sidebarInnerRail]} showsVerticalScrollIndicator={false}>
-        <Pressable
-          accessibilityRole="link"
-          accessibilityLabel="Recueil CMP"
-          onPress={() => router.navigate('/')}
-          style={[styles.brand, !full && styles.brandRail]}>
-          <Image source={ICON} style={styles.logo} />
-          {full ? <Text style={[styles.brandText, { color: theme.text }]}>Recueil CMP</Text> : null}
-        </Pressable>
+        <View style={[styles.head, !full && styles.headRail]}>
+          <Pressable
+            accessibilityRole="link"
+            accessibilityLabel="Recueil CMP"
+            onPress={() => router.navigate('/')}
+            style={[styles.brand, full && { flex: 1 }, !full && styles.brandRail]}>
+            <Image source={ICON} style={styles.logo} />
+            {full ? <Text style={[styles.brandText, { color: theme.text }]} numberOfLines={1}>Recueil CMP</Text> : null}
+          </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('nav.hideSidebar')}
+            onPress={onToggle}
+            style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [
+              styles.toggle,
+              (pressed || hovered) && { backgroundColor: theme.background },
+            ]}>
+            <Feather name="sidebar" size={20} color={theme.muted} />
+          </Pressable>
+        </View>
 
         <View style={styles.nav}>
           {nav.map((item) => {
@@ -164,10 +243,16 @@ function Sidebar({ pathname }: { pathname: string }) {
 const styles = StyleSheet.create({
   root: { flex: 1, flexDirection: 'row' },
   content: { flex: 1, minWidth: 0 },
-  sidebar: { borderRightWidth: StyleSheet.hairlineWidth },
+  // Clips the sidebar while it slides; the sidebar itself keeps its full width so its content does not reflow.
+  slider: { overflow: 'hidden' },
+  sidebar: { flex: 1, borderRightWidth: StyleSheet.hairlineWidth },
+  head: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  headRail: { flexDirection: 'column', gap: Spacing.two },
+  toggle: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  reopen: { position: 'absolute', top: REOPEN_TOP, left: 12, zIndex: 10 },
   sidebarInner: { flexGrow: 1, padding: Spacing.three, gap: Spacing.four },
   sidebarInnerRail: { alignItems: 'center', paddingHorizontal: Spacing.two },
-  brand: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: Spacing.two },
+  brand: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingLeft: Spacing.one, minWidth: 0 },
   brandRail: { paddingHorizontal: 0 },
   logo: { width: 40, height: 40, borderRadius: 12 },
   brandText: { fontSize: 18, fontWeight: '800', letterSpacing: -0.2 },
