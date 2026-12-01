@@ -35,6 +35,11 @@
       body {
         overflow: hidden;
       }
+      /* Text fields sit inside their own bordered boxes: drop the browser's default focus rectangle, which otherwise draws a stray frame around the inner input. */
+      input,
+      textarea {
+        outline: none;
+      }
       #root {
         display: flex;
         height: 100%;
