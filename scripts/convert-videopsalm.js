@@ -161,6 +161,9 @@ for (const s of book.Songs) {
   songs.push({ Number: s.ID, Name: displayName, Lyrics: lyrics, Guid: s.Guid })
 }
 
+const numbers = songs.map((s) => s.Number)
+if (new Set(numbers).size !== numbers.length) console.warn('WARNING: duplicate song numbers in the songbook')
+
 songs.sort((a, b) => a.Number - b.Number)
 fs.writeFileSync(output, JSON.stringify({ Songs: songs }, null, 2) + '\n', 'utf8')
 
