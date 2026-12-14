@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Spacing } from '@/constants/theme';
 import { useIsWide } from '@/hooks/use-layout';
@@ -20,6 +21,7 @@ export function SheetModal({ visible, onClose, children }: Props) {
   const theme = useTheme();
   const { t } = useI18n();
   const wide = useIsWide();
+  const insets = useSafeAreaInsets();
 
   return (
     <Modal
@@ -39,7 +41,7 @@ export function SheetModal({ visible, onClose, children }: Props) {
         <View
           style={[
             styles.panel,
-            wide ? styles.panelWide : styles.panelPhone,
+            wide ? styles.panelWide : [styles.panelPhone, { paddingBottom: Spacing.three + insets.bottom }],
             { backgroundColor: theme.surface, borderColor: theme.border },
           ]}>
           {children}
@@ -64,7 +66,6 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     padding: Spacing.three,
-    paddingBottom: Spacing.five,
   },
   panelWide: {
     maxWidth: 520,

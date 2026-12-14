@@ -32,6 +32,25 @@ export function PlaylistPicker({ visible, songId, onClose }: Props) {
         </Pressable>
       </View>
 
+      <View style={styles.createRow}>
+        <TextInput
+          value={name}
+          onChangeText={setName}
+          placeholder={t('picker.new')}
+          placeholderTextColor={theme.muted}
+          onSubmitEditing={createAndAdd}
+          returnKeyType="done"
+          style={[styles.input, { color: theme.text, borderColor: theme.border, backgroundColor: theme.background }]}
+        />
+        <Pressable
+          accessibilityRole="button"
+          onPress={createAndAdd}
+          disabled={!name.trim()}
+          style={[styles.button, { backgroundColor: theme.accent, opacity: name.trim() ? 1 : 0.4 }]}>
+          <Text style={[styles.buttonText, { color: theme.onAccent }]}>{t('picker.createAdd')}</Text>
+        </Pressable>
+      </View>
+
       <ScrollView style={styles.list} keyboardShouldPersistTaps="handled">
         {playlists.length === 0 && <Text style={[styles.empty, { color: theme.muted }]}>{t('picker.none')}</Text>}
         {playlists.map((p) => {
@@ -57,24 +76,6 @@ export function PlaylistPicker({ visible, songId, onClose }: Props) {
         })}
       </ScrollView>
 
-      <View style={styles.createRow}>
-        <TextInput
-          value={name}
-          onChangeText={setName}
-          placeholder={t('picker.new')}
-          placeholderTextColor={theme.muted}
-          onSubmitEditing={createAndAdd}
-          returnKeyType="done"
-          style={[styles.input, { color: theme.text, borderColor: theme.border, backgroundColor: theme.background }]}
-        />
-        <Pressable
-          accessibilityRole="button"
-          onPress={createAndAdd}
-          disabled={!name.trim()}
-          style={[styles.button, { backgroundColor: theme.accent, opacity: name.trim() ? 1 : 0.4 }]}>
-          <Text style={[styles.buttonText, { color: theme.onAccent }]}>{t('picker.createAdd')}</Text>
-        </Pressable>
-      </View>
     </SheetModal>
   );
 }
@@ -94,15 +95,24 @@ const styles = StyleSheet.create({
   },
   rowTitle: { fontSize: 16, fontWeight: '600' },
   rowSub: { fontSize: 12 },
-  createRow: { flexDirection: 'row', gap: Spacing.two },
+  createRow: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
   input: {
-    flex: 1,
+    flexGrow: 1,
+    flexBasis: 180,
+    minWidth: 0,
     borderWidth: 1,
     borderRadius: 10,
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.two + 2,
     fontSize: 16,
   },
-  button: { borderRadius: 10, paddingHorizontal: Spacing.three, justifyContent: 'center' },
-  buttonText: { fontWeight: '700' },
+  button: {
+    flexShrink: 0,
+    borderRadius: 10,
+    paddingHorizontal: Spacing.three,
+    paddingVertical: Spacing.two + 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  buttonText: { fontWeight: '700', textAlign: 'center' },
 });
