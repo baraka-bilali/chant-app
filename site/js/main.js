@@ -377,8 +377,8 @@
   var FEATURES = [
     { icon: 'book', label: 'Vos recueils', img: 'collections-dark.png',
       title: 'Choisissez votre recueil',
-      desc: 'Dès l’ouverture, vos recueils sont présentés comme de vrais livres : Chants d’ensemble (629 chants), Recueil CMP English (224 chants), et bientôt le Recueil Chorale.',
-      points: ['629 chants d’ensemble et 224 chants anglais déjà disponibles', 'Recueil Chorale Tome 1 : bientôt', 'D’autres recueils pourront s’ajouter'] },
+      desc: 'Dès l’ouverture, vos recueils sont présentés comme de vrais livres : Chants d’ensemble (633 chants), Recueil CMP English (224 chants), et bientôt le Recueil Chorale.',
+      points: ['633 chants d’ensemble et 224 chants anglais déjà disponibles', 'Recueil Chorale Tome 1 : bientôt', 'D’autres recueils pourront s’ajouter'] },
     { icon: 'search', label: 'Recherche intelligente', img: 'search.png',
       title: 'Le titre d’abord, puis les paroles',
       desc: 'Tapez quelques mots : les chants dont le titre correspond s’affichent en premier. Un bouton vous propose ensuite de chercher aussi dans les paroles.',
