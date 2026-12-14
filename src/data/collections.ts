@@ -1,4 +1,4 @@
-import { ensembleSongs, type Song } from './songs';
+import { englishSongs, ensembleSongs, type Song } from './songs';
 
 export type Collection = {
   /** Used in the route: /collection/<id>. */
@@ -21,6 +21,13 @@ export const collections: Collection[] = [
     title: 'Chants d’ensemble',
     songs: ensembleSongs,
     cover: { from: '#2563eb', to: '#0b1e5c', frame: '#bfdbfe' },
+    comingSoon: false,
+  },
+  {
+    id: 'cmp-english',
+    title: 'Recueil CMP English',
+    songs: englishSongs,
+    cover: { from: '#b45309', to: '#451a03', frame: '#fde68a' },
     comingSoon: false,
   },
   {
