@@ -3,7 +3,7 @@
 Application mobile (Android + iOS, et web) du recueil de chants de la communauté, construite avec
 **Expo SDK 58**, **React Native 0.88**, **React 19** et **Expo Router**.
 
-- Liste des 971 chants (747 chants d’ensemble + 224 chants anglais) (numéro + un seul titre, en casse normale) avec recherche « titre puis paroles » comme VideoPsalm : chaque mot tapé doit commencer un mot du titre ; les paroles ne sont proposées qu'en complément (ou si aucun titre ne correspond). Accents ignorés.
+- Liste des 987 chants (747 chants d’ensemble + 240 chants anglais) (numéro + un seul titre, en casse normale) avec recherche « titre puis paroles » comme VideoPsalm : chaque mot tapé doit commencer un mot du titre ; les paroles ne sont proposées qu'en complément (ou si aucun titre ne correspond). Accents ignorés.
 - Bouton **123** à côté du champ de recherche : grille de tous les numéros (001, 002…) pour ouvrir un chant directement
 - Affichage des paroles : couplets numérotés, refrain mis en valeur (une seule fois, après le couplet 1)
 - Playlists locales (stockées sur l'appareil avec AsyncStorage)
@@ -47,7 +47,7 @@ src/
 
 ## Recueils (collections)
 Après l'introduction, l'écran d'accueil affiche les recueils sous forme de couvertures :
-**Chants d'ensemble** (747 chants), **Recueil CMP English** (224 chants) et **Recueil Chorale Tome 1** (« Bientôt disponible »).
+**Chants d'ensemble** (747 chants), **Recueil CMP English** (240 chants) et **Recueil Chorale Tome 1** (« Bientôt disponible »).
 Ils sont définis dans `src/data/collections.ts` (titre, couleurs de la couverture, chants). Pour remplir le
 « Recueil Chorale Tome 1 » : convertir son fichier VideoPsalm (voir ci-dessous), l'importer comme `ensembleSongs` dans
 `src/data/songs.ts`, puis mettre `songs` et `comingSoon: false` dans `collections.ts`.
