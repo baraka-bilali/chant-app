@@ -3,6 +3,7 @@ import { useCallback } from 'react';
 import { ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
 import { CollectionCover } from '@/components/collection-cover';
+import { UpdateBanner } from '@/components/update-banner';
 import { WideHome } from '@/components/wide-home';
 import { Spacing } from '@/constants/theme';
 import { collections } from '@/data/collections';
@@ -34,6 +35,7 @@ export default function CollectionsScreen() {
 
   return (
     <ScrollView contentContainerStyle={[styles.content, { padding: PADDING }]}>
+      <UpdateBanner />
       <Text style={[styles.intro, { color: theme.muted }]}>{t('collections.choose')}</Text>
       <View style={[styles.grid, { gap: GAP, maxWidth: 1100 }]}>
         {collections.map((c) => (

@@ -101,6 +101,13 @@ export const fr = {
   'install.title': 'Installer sur votre iPhone',
   'install.text': 'Touchez {icon} Partager puis « Sur l’écran d’accueil ». L’app s’ouvrira en plein écran, même sans internet.',
 
+  'update.title': 'Nouvelle version disponible',
+  'update.text': 'La version {version} est prête. Téléchargez-la pour profiter des nouveautés.',
+  'update.action': 'Mettre à jour',
+  'update.later': 'Plus tard',
+  'info.update': 'Mise à jour',
+  'info.updateAvailable': 'Version {version} disponible',
+
   'contact.soon': 'Les coordonnées de contact seront bientôt disponibles.',
   'contact.subject': 'signaler un problème',
   'contact.whatsapp': 'WhatsApp',
@@ -244,6 +251,13 @@ export const en: Dictionary = {
   'install.title': 'Install on your iPhone',
   'install.text': 'Tap {icon} Share then “Add to Home Screen”. The app opens full screen, even without internet.',
 
+  'update.title': 'New version available',
+  'update.text': 'Version {version} is ready. Download it to enjoy the latest features.',
+  'update.action': 'Update',
+  'update.later': 'Later',
+  'info.update': 'Update',
+  'info.updateAvailable': 'Version {version} available',
+
   'contact.soon': 'Contact details will be available soon.',
   'contact.subject': 'report a problem',
   'contact.whatsapp': 'WhatsApp',
@@ -383,6 +397,13 @@ export const ln: Dictionary = {
 
   'install.title': 'Kotia na iPhone na yo',
   'install.text': 'Fina {icon} Partager, sima « Sur l’écran d’accueil ». Application ekofungwama na ecran mobimba, ata na internet te.',
+
+  'update.title': 'Version ya sika ezali',
+  'update.text': 'Version {version} ebongi. Zwa yango mpo na kosepela na biloko ya sika.',
+  'update.action': 'Bongisa',
+  'update.later': 'Nsima',
+  'info.update': 'Bongisa',
+  'info.updateAvailable': 'Version {version} ezali',
 
   'contact.soon': 'Ba contact ekoya noki.',
   'contact.subject': 'koloba likambo',

@@ -1,4 +1,4 @@
-/* Recueil CMP — site de téléchargement (v2.1.0) */
+/* Recueil CMP — site de téléchargement (v2.2.0) */
 (function () {
   'use strict';
 
@@ -8,7 +8,7 @@
     pwaUrl: 'https://chant-app.vercel.app',
     // APK file served by this site (see site/downloads/).
     apkPath: '/downloads/recueil-cmp.apk',
-    version: '2.1.0',
+    version: '2.2.0',
     apkSize: '25 Mo',
     whatsapp: '243980139630',
     email: 'techcmk11@gmail.com',

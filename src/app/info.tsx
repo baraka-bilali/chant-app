@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import Constants from 'expo-constants';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ContactButtons } from '@/components/contact-buttons';
@@ -9,6 +9,7 @@ import { useApp } from '@/context/app-context';
 import { allSongs } from '@/data/collections';
 import { useTheme } from '@/hooks/use-theme';
 import { useI18n } from '@/i18n';
+import { useAvailableUpdate } from '@/lib/update-check';
 
 const APP_VERSION = Constants.expoConfig?.version ?? '—';
 
@@ -17,6 +18,7 @@ export default function InfoScreen() {
   const insets = useSafeAreaInsets();
   const { replayOnboarding } = useApp();
   const { t } = useI18n();
+  const update = useAvailableUpdate();
 
   return (
     <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + Spacing.five }]}>
@@ -29,6 +31,24 @@ export default function InfoScreen() {
         <Row label={t('info.version')} value={APP_VERSION} />
         <Row label={t('info.songs')} value={String(allSongs.length)} last />
       </View>
+
+      {update ? (
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => Linking.openURL(update.apkUrl).catch(() => {})}
+          style={({ pressed }) => [
+            styles.card,
+            styles.replay,
+            { backgroundColor: theme.surface, borderColor: theme.accent },
+            pressed && { opacity: 0.7 },
+          ]}>
+          <Ionicons name="cloud-download-outline" size={22} color={theme.accent} />
+          <View style={{ flex: 1 }}>
+            <Text style={[styles.replayText, { color: theme.text }]}>{t('info.update')}</Text>
+            <Text style={[styles.body, { color: theme.muted }]}>{t('info.updateAvailable', { version: update.version })}</Text>
+          </View>
+        </Pressable>
+      ) : null}
 
       <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.border }]}>
         <Text style={[styles.sectionTitle, { color: theme.text }]}>{t('info.contactTitle')}</Text>

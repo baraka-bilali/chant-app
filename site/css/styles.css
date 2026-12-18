@@ -423,3 +423,14 @@ p { margin: 0; }
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- Vidéo de présentation ---------- */
+.video-section { padding-top: 72px; }
+.video-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 56px; }
+.video-copy .cta-row { margin-top: 28px; }
+.video-frame { justify-self: center; width: min(100%, 340px); aspect-ratio: 9 / 16; border-radius: 32px; overflow: hidden; background: #000; border: 1px solid var(--border); box-shadow: var(--shadow); }
+.video-frame video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; }
+@media (max-width: 860px) {
+  .video-grid { grid-template-columns: 1fr; gap: 32px; text-align: center; }
+  .video-copy .cta-row { justify-content: center; }
+}
